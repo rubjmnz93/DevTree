@@ -1,0 +1,19 @@
+{
+  "name": "devtree",
+  "version": "1.0.0",
+  "description": "Primer proyecto con Express y TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rubjmnz93/DevTree.git"
+  },
+  "author": "Rubén Jiménez Andreu",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rubjmnz93/DevTree/issues"
+  },
+  "homepage": "https://github.com/rubjmnz93/DevTree#readme"
+}
