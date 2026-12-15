@@ -1,34 +1,103 @@
 # DevTree
 
-## MongoDB para desarrollo y tests
+DevTree es una aplicación para crear un espacio personal donde guardar y
+compartir enlaces, con una experiencia similar a Linktree.
 
-MongoDB se ejecuta en Docker únicamente en local. Arranca el servicio con:
+Este proyecto tiene un objetivo didáctico: aprender a desarrollar una aplicación
+full stack con Node.js, Express, TypeScript, React y MongoDB, avanzando paso a
+paso desde el backend hasta la interfaz de usuario.
+
+## Estado actual
+
+El proyecto incluye:
+
+- API con Express y TypeScript.
+- Persistencia de usuarios con MongoDB y Mongoose.
+- Registro de usuarios con validación y contraseñas cifradas.
+- Pruebas unitarias e integración con MongoDB.
+- Configuración de MongoDB local mediante Docker.
+
+El frontend con React y las funcionalidades completas de gestión y
+compartición de enlaces forman parte de las siguientes etapas del proyecto.
+
+## Tecnologías
+
+- Node.js
+- Express
+- TypeScript
+- MongoDB y Mongoose
+- React (próximamente)
+- Vitest y Supertest
+- Docker Compose
+
+## Requisitos
+
+- Node.js
+- npm
+- Docker y Docker Compose
+
+## Instalación
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+Crea el archivo de variables de entorno:
+
+```bash
+cp .env.example .env
+```
+
+El archivo `.env.example` contiene la configuración local:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/devtree
+```
+
+## Desarrollo local
+
+Inicia MongoDB:
 
 ```bash
 docker compose up -d mongodb
 ```
 
-La base de datos queda disponible en `mongodb://127.0.0.1:27017/devtree`.
-Puedes copiar `.env.example` a `.env` para guardar esa URI en local. Comprueba
-el estado con `docker compose ps`; para detener MongoDB sin borrar los datos:
+Comprueba que el servicio esté disponible:
 
 ```bash
-docker compose down
+docker compose ps
 ```
 
-Para borrar también los datos persistidos del contenedor:
+Inicia el servidor en modo desarrollo:
 
 ```bash
-docker compose down --volumes
+npm run dev
+```
+
+Por defecto, la API estará disponible en `http://localhost:3000`.
+
+### Registro de usuarios
+
+El endpoint actual para registrar usuarios es:
+
+```text
+POST /api/v1/auth/register
+```
+
+Ejemplo de cuerpo:
+
+```json
+{
+  "handle": "mi-usuario",
+  "name": "Mi Nombre",
+  "email": "usuario@example.com",
+  "password": "123456"
+}
 ```
 
 ## Tests
-
-Instala las dependencias antes de ejecutar las pruebas:
-
-```bash
-npm install
-```
 
 Ejecuta las pruebas unitarias:
 
@@ -42,30 +111,56 @@ Ejecuta las pruebas en modo interactivo:
 npm run test:watch
 ```
 
-Ejecuta la prueba de integración con MongoDB:
+Ejecuta las pruebas de integración con MongoDB:
 
 ```bash
 npm run test:integration
 ```
 
-La integración usa `mongodb-memory-server`, que descarga y ejecuta una instancia
-temporal de MongoDB. No necesita el servicio Docker de desarrollo ni modifica
-la base de datos `devtree`.
+La integración utiliza `mongodb-memory-server`, que crea una instancia temporal
+de MongoDB. No requiere el servicio Docker local ni modifica la base de datos
+`devtree`.
 
-Comprueba la cobertura de código:
+Comprueba la cobertura:
 
 ```bash
 npm run test:coverage
 ```
 
-El informe se muestra en la terminal y también se genera en `coverage/index.html`.
-La ejecución falla si alguna métrica queda por debajo del 80 %.
+El informe se muestra en la terminal y se genera en `coverage/index.html`. La
+ejecución falla si alguna métrica queda por debajo del 80 %.
+
+## Compilación y ejecución
+
+Genera la versión compilada:
+
+```bash
+npm run build
+```
+
+Ejecuta la versión compilada:
+
+```bash
+npm start
+```
+
+## MongoDB
+
+Para detener MongoDB sin borrar los datos:
+
+```bash
+docker compose down
+```
+
+Para detener MongoDB y eliminar los datos persistidos:
+
+```bash
+docker compose down --volumes
+```
 
 ## Producción
 
-En producción no se debe arrancar el servicio local de Docker. Configura
-`MONGODB_URI` en el entorno de despliegue con la URI de conexión de MongoDB
-Atlas y guarda las credenciales en el gestor de secretos del despliegue, no en
-el repositorio. La aplicación todavía no incluye una capa de conexión a
-MongoDB; esta configuración deja preparada la infraestructura local y la
-variable de entorno para cuando se integre.
+En producción no debe arrancarse el servicio local de Docker. Configura
+`MONGODB_URI` con la URI de conexión de la base de datos de producción, por
+ejemplo MongoDB Atlas, y guarda las credenciales en el gestor de secretos del
+entorno de despliegue.
