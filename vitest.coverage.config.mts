@@ -9,6 +9,7 @@ export default defineConfig({
             reporter: ['text', 'html'],
             include: [
                 'src/handlers/**/*.ts',
+                'src/middleware/**/*.ts',
                 'src/models/**/*.ts',
                 'src/utils/**/*.ts',
                 'src/server.ts',

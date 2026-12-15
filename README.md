@@ -13,7 +13,7 @@ El proyecto incluye:
 
 - API con Express y TypeScript.
 - Persistencia de usuarios con MongoDB y Mongoose.
-- Registro de usuarios con validación y contraseñas cifradas.
+- Registro e inicio de sesión de usuarios con validación y contraseñas cifradas.
 - Pruebas unitarias e integración con MongoDB.
 - Configuración de MongoDB local mediante Docker.
 
@@ -96,6 +96,26 @@ Ejemplo de cuerpo:
   "password": "123456"
 }
 ```
+
+### Inicio de sesión
+
+El endpoint para iniciar sesión es:
+
+```text
+POST /api/v1/auth/login
+```
+
+Ejemplo de cuerpo:
+
+```json
+{
+  "email": "usuario@example.com",
+  "password": "123456"
+}
+```
+
+Los endpoints de registro e inicio de sesión responden con estado `400` y una
+lista de errores cuando los datos enviados no cumplen las validaciones.
 
 ## Tests
 
