@@ -20,6 +20,17 @@ El proyecto incluye:
 El frontend con React y las funcionalidades completas de gestión y
 compartición de enlaces forman parte de las siguientes etapas del proyecto.
 
+## Estructura
+
+```text
+DevTree/
+├── backend/       # API, pruebas y configuración del servidor
+├── compose.yaml   # MongoDB local
+└── README.md      # Documentación general del proyecto
+```
+
+El frontend se añadirá en una carpeta `frontend/` en una etapa posterior.
+
 ## Tecnologías
 
 - Node.js
@@ -41,6 +52,7 @@ compartición de enlaces forman parte de las siguientes etapas del proyecto.
 Instala las dependencias:
 
 ```bash
+cd backend
 npm install
 ```
 
@@ -61,13 +73,13 @@ MONGODB_URI=mongodb://127.0.0.1:27017/devtree
 Inicia MongoDB:
 
 ```bash
-docker compose up -d mongodb
+docker compose -f ../compose.yaml up -d mongodb
 ```
 
 Comprueba que el servicio esté disponible:
 
 ```bash
-docker compose ps
+docker compose -f ../compose.yaml ps
 ```
 
 Inicia el servidor en modo desarrollo:
@@ -169,13 +181,13 @@ npm start
 Para detener MongoDB sin borrar los datos:
 
 ```bash
-docker compose down
+docker compose -f ../compose.yaml down
 ```
 
 Para detener MongoDB y eliminar los datos persistidos:
 
 ```bash
-docker compose down --volumes
+docker compose -f ../compose.yaml down --volumes
 ```
 
 ## Producción
