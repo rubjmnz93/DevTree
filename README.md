@@ -22,6 +22,45 @@ Para borrar también los datos persistidos del contenedor:
 docker compose down --volumes
 ```
 
+## Tests
+
+Instala las dependencias antes de ejecutar las pruebas:
+
+```bash
+npm install
+```
+
+Ejecuta las pruebas unitarias:
+
+```bash
+npm test
+```
+
+Ejecuta las pruebas en modo interactivo:
+
+```bash
+npm run test:watch
+```
+
+Ejecuta la prueba de integración con MongoDB:
+
+```bash
+npm run test:integration
+```
+
+La integración usa `mongodb-memory-server`, que descarga y ejecuta una instancia
+temporal de MongoDB. No necesita el servicio Docker de desarrollo ni modifica
+la base de datos `devtree`.
+
+Comprueba la cobertura de código:
+
+```bash
+npm run test:coverage
+```
+
+El informe se muestra en la terminal y también se genera en `coverage/index.html`.
+La ejecución falla si alguna métrica queda por debajo del 80 %.
+
 ## Producción
 
 En producción no se debe arrancar el servicio local de Docker. Configura
