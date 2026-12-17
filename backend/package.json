@@ -30,7 +30,9 @@
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "mongoose": "^9.13.5",
-    "slug": "^12.0.1"
+    "slug": "^12.0.1",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.9",
@@ -41,6 +43,8 @@
     "@types/node": "^26.6.12",
     "@types/slug": "^5.0.9",
     "@types/supertest": "^7.2.1",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "@vitest/coverage-v8": "^5.1.2",
     "globals": "^17.15.0",
     "jiti": "^2.7.0",
