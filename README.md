@@ -90,6 +90,24 @@ npm run dev
 
 Por defecto, la API estará disponible en `http://localhost:3000`.
 
+### API documentation
+
+The backend exposes interactive Swagger documentation at:
+
+```text
+http://localhost:3000/docs
+```
+
+The OpenAPI 3 specification is available as JSON at:
+
+```text
+http://localhost:3000/swagger.json
+```
+
+Swagger documents the registration and login endpoints, request schemas,
+validation responses, and authentication errors. Generic example values are
+used in the documentation.
+
 ### Registro de usuarios
 
 El endpoint actual para registrar usuarios es:
