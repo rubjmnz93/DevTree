@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom"
-import { useForm } from "react-hook-form"
+import { Link, useNavigate } from "react-router-dom"
+import { useForm, useWatch } from "react-hook-form"
 import { isAxiosError } from "axios"
 import ErrorMessage from "../components/ErrorMessage"
 import type { RegisterForm } from "../types"
@@ -8,6 +8,7 @@ import api from "../config/axios"
 
 
 export default function RegisterView() {
+    const navigate = useNavigate()
 
     const initialValues: RegisterForm = {
         name: '',
@@ -17,26 +18,63 @@ export default function RegisterView() {
         password_confirmation: ''
     }
 
-    const { register, watch, reset, handleSubmit, formState: { errors } } = useForm<RegisterForm>(
+    const { register, control, reset, handleSubmit, formState: { errors } } = useForm<RegisterForm>(
         { defaultValues: initialValues }
     )
-    const password = watch("password")
+    const password = useWatch({ control, name: "password" })
 
     const handleRegister = async (formData: RegisterForm) => {
+        const registerData = {
+            handle: formData.handle,
+            name: formData.name,
+            email: formData.email,
+            password: formData.password
+        }
+
         try {
-            const response = await api.post('/auth/register', formData)
+            const response = await api.post('/auth/register', registerData)
             toast.success(response.data.message)
             reset()
+            navigate('/auth/login')
 
         } catch (error) {
             if (isAxiosError(error) && error.response) {
-                toast.error(error.response.data.error)
+                const data: unknown = error.response.data
+
+                if (typeof data === 'object' && data !== null && 'error' in data) {
+                    const message = data.error
+                    if (typeof message === 'string') {
+                        toast.error(message)
+                        return
+                    }
+                }
+
+                if (typeof data === 'object' && data !== null && 'errors' in data) {
+                    const validationErrors = data.errors
+                    if (Array.isArray(validationErrors)) {
+                        const firstError = validationErrors.find(validationError =>
+                            typeof validationError === 'object'
+                            && validationError !== null
+                            && 'msg' in validationError
+                        )
+
+                        if (typeof firstError === 'object' && firstError !== null && 'msg' in firstError) {
+                            const message = firstError.msg
+                            if (typeof message === 'string') {
+                                toast.error(message)
+                                return
+                            }
+                        }
+                    }
+                }
+
+                toast.error('No se pudo crear la cuenta')
             } else {
-                console.error(error)
+                toast.error('No se pudo conectar con el servidor')
             }
         }
     }
-    console.log(errors)
+
     return (
         <>
             <h1 className='text-2xl md:text-3xl text-white font-bold'>Regístrate en tu cuenta</h1>
@@ -94,8 +132,8 @@ export default function RegisterView() {
                         {...register("password", {
                             required: "La contraseña es obligatoria",
                             minLength: {
-                                value: 8,
-                                message: "La contraseña debe tener al menos 8 caracteres"
+                                value: 6,
+                                message: "La contraseña debe tener al menos 6 caracteres"
                             },
                             deps: ["password_confirmation"]
                         })}
