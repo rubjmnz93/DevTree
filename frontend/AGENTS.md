@@ -69,42 +69,46 @@ These instructions apply to all files under `frontend/`.
 - Preserve route paths under `/auth/...` unless the task changes the navigation
   contract.
 
-## Comandos npm
+## npm Commands
 
-Antes de ejecutar cualquier comando npm, entra en la carpeta del frontend:
+Before running any npm command, enter the frontend folder:
 
 ```bash
 cd frontend
 ```
 
-### Despliegue en desarrollo
+### Development deployment
 
 ```bash
 npm run dev
 npm run lint
 ```
 
-- `npm run dev` inicia el servidor de desarrollo de Vite.
-- Ejecuta `npm run lint` después de cambios en TypeScript o React.
+- `npm run dev` starts the Vite development server.
+- Run `npm run lint` after TypeScript or React changes.
 
 ### Tests
 
-El proyecto frontend no incluye actualmente un runner de tests. No añadas
-Jest, Vitest u otro framework para una modificación trivial.
+The frontend project does not currently include a test runner. Do not add
+Jest, Vitest or another framework for a trivial change.
 
-### Despliegue de producción
+If a test runner is added in the future, run `npm run build` after the relevant
+tests. Do not run `npm run dev` or `npm run preview` automatically for manual
+validation; ask for confirmation and specify the visual flow the user should
+check.
 
-Desde `frontend/`, genera y verifica el artefacto de producción:
+### Production deployment
+
+From `frontend/`, generate and verify the production artifact:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-- `npm run build` ejecuta `tsc -b` y genera los archivos estáticos en `dist/`.
-- `npm run preview` sirve localmente el resultado compilado para una última
-  comprobación.
-- La publicación real debe servir el contenido generado en `dist/` desde el
-  hosting estático elegido.
-- Configura `VITE_API_URL` antes de generar la build para que apunte al backend
-  público.
+- `npm run build` runs `tsc -b` and generates static files in `dist/`.
+- `npm run preview` serves the compiled result locally for a final check.
+- The real deployment must serve the generated `dist/` content from the chosen
+  static hosting provider.
+- Configure `VITE_API_URL` before generating the build so it points to the
+  public backend.

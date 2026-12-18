@@ -50,25 +50,25 @@ These instructions apply to all files under `backend/`.
 - Preserve useful, explicit error messages and avoid exposing internal
   exceptions or MongoDB details.
 
-## Comandos npm
+## npm Commands
 
-Antes de ejecutar cualquier comando npm, entra en la carpeta del backend:
+Before running any npm command, enter the backend folder:
 
 ```bash
 cd backend
 ```
 
-### Despliegue en desarrollo
+### Development deployment
 
 ```bash
 npm run dev
 ```
 
-Inicia el servidor con nodemon y recarga automática.
+Starts the server with nodemon and automatic reload.
 
 ### Tests
 
-Los siguientes comandos se deben ejecutar desde `backend/`:
+Run the following commands from `backend/`:
 
 ```bash
 npm test
@@ -85,20 +85,20 @@ npm run test:coverage
   database interactions and password handling as applicable.
 - Mock Mongoose and bcrypt consistently with the patterns in `tests/`.
 
-### Despliegue de producción
+### Production deployment
 
-Desde `backend/`, genera y ejecuta el artefacto compilado:
+From `backend/`, generate and run the compiled artifact:
 
 ```bash
 npm run build
 npm start
 ```
 
-- `npm run build` genera JavaScript compilado en `dist/`.
-- `npm start` ejecuta `node dist/index.js`.
-- Configura `MONGODB_URI` y otras variables necesarias mediante el gestor de
-  secretos del entorno de despliegue.
-- No inicies Docker Compose ni uses la base de datos local en producción.
+- `npm run build` generates compiled JavaScript in `dist/`.
+- `npm start` runs `node dist/index.js`.
+- Configure `MONGODB_URI` and other required variables through the deployment
+  environment's secret manager.
+- Do not start Docker Compose or use the local database in production.
 
 ## Database
 

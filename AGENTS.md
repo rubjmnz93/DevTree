@@ -18,6 +18,12 @@ The more specific instructions in `backend/AGENTS.md` or
 
 ## General engineering rules
 
+- Write all code, identifiers, comments, commit messages and technical
+  documentation in English.
+- Keep frontend copy that users interact with in Spanish.
+- Keep `README.md` in Spanish.
+- Do not translate existing frontend user-facing copy from Spanish unless the
+  task explicitly requests localization changes.
 - Use TypeScript and preserve existing type safety.
 - Make small, focused changes that address the requested behavior.
 - Do not modify generated dependencies or build output:
@@ -29,6 +35,17 @@ The more specific instructions in `backend/AGENTS.md` or
   status/error conventions unless the task specifies otherwise.
 - Remove debug output such as `console.log`.
 - When changing behavior, add or update the smallest relevant test set.
+- When tests are requested or required after a code change:
+  1. Run the smallest relevant test command first.
+  2. Then run the corresponding build, unless the tests expose a blocker.
+  3. Do not start a dev server, preview server or production server only for
+     the agent's own verification unless the user explicitly requested it or
+     the task requires manual validation.
+- If manual validation or an interactive server is needed, stop and ask the
+  user for confirmation before starting it. State what to validate and include
+  the exact URL or command when relevant.
+- Never silently treat tests, builds or server startup as successful: report
+  the command and its result.
 - Before finishing, run the targeted tests/build/lint command for the area
   changed and report the exact result.
 
