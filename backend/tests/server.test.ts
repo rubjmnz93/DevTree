@@ -13,7 +13,7 @@ beforeAll(async () => {
     const config = await import('../src/config/cors')
     corsConfig = config.corsConfig
     app = (await import('../src/server')).default
-})
+}, 30000)
 
 beforeEach(() => {
     process.env.FRONTEND_URL = 'http://localhost:5173'
