@@ -80,6 +80,7 @@ export default function RegisterView() {
             <h1 className='text-2xl md:text-3xl text-white font-bold'>Regístrate en tu cuenta</h1>
 
             <form
+                noValidate
                 onSubmit={handleSubmit(handleRegister)}
                 className="bg-white px-5 py-8 rounded-lg space-y-5 mt-6"
             >

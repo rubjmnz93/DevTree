@@ -89,13 +89,20 @@ npm run lint
 
 ### Tests
 
-The frontend project does not currently include a test runner. Do not add
-Jest, Vitest or another framework for a trivial change.
+```bash
+npm test
+```
 
-If a test runner is added in the future, run `npm run build` after the relevant
-tests. Do not run `npm run dev` or `npm run preview` automatically for manual
-validation; ask for confirmation and specify the visual flow the user should
-check.
+- Vitest runs the frontend component tests with jsdom.
+- Place tests in `frontend/tests/`, grouped by application area, for example
+  `tests/views/` for route-level views.
+- Put shared test setup in `frontend/tests/setup.ts`.
+- Keep test imports pointing to source files from `frontend/src/`.
+- Run `npm test` for frontend test changes.
+- Run `npm run build` after the relevant tests.
+- Do not run `npm run dev` or `npm run preview` automatically for manual
+  validation; ask for confirmation and specify the visual flow the user should
+  check.
 
 ### Production deployment
 
