@@ -67,9 +67,10 @@ router.post('/auth/register', [
  *       200:
  *         description: User authenticated successfully
  *         content:
- *           application/json:
+ *           text/html:
  *             schema:
- *               $ref: '#/components/schemas/SuccessMessage'
+ *               type: string
+ *               example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
  *       400:
  *         description: Invalid input data
  *         content:

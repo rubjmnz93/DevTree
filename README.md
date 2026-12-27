@@ -78,10 +78,12 @@ Variables disponibles:
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017/devtree
 FRONTEND_URL=http://localhost:5173
+JWT_SECRET=your_jwt_secret
 ```
 
 - `MONGODB_URI`: URI de conexión a MongoDB.
 - `FRONTEND_URL`: origen permitido por CORS para el frontend.
+- `JWT_SECRET`: clave utilizada para firmar los tokens de sesión.
 
 ### Frontend
 
@@ -115,6 +117,14 @@ npm run dev
 ```
 
 Por defecto, la API estará disponible en `http://localhost:3000`.
+
+Para permitir solicitudes sin un origen permitido por CORS, por ejemplo desde
+herramientas como Postman, usa:
+
+```bash
+cd backend
+npm run dev:api
+```
 
 En otra terminal, inicia el frontend:
 
@@ -182,6 +192,10 @@ Ejemplo de cuerpo:
   "password": "123456"
 }
 ```
+
+Si las credenciales son válidas, el endpoint responde con estado `200` y el
+token JWT como contenido de texto. El frontend guarda ese token en
+`localStorage` con la clave `AUTH_TOKEN`.
 
 Los endpoints responden con estado `400` y una lista de errores cuando los datos
 no cumplen las validaciones.
@@ -279,6 +293,8 @@ En producción no debe arrancarse el servicio local de Docker.
 - Configura `MONGODB_URI` con la conexión de la base de datos de producción,
   por ejemplo MongoDB Atlas.
 - Configura `FRONTEND_URL` con el origen público del frontend.
+- Configura `JWT_SECRET` con una clave segura y `JWT_EXPIRES_IN` con la duración
+  deseada de los tokens.
 - Configura `VITE_API_URL` antes de generar el frontend para que apunte al
   backend público.
 - Guarda las credenciales en el gestor de secretos del entorno de despliegue.

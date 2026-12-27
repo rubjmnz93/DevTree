@@ -2,6 +2,7 @@ import User from '../models/User'
 import slug from 'slug'
 import { Request, Response } from 'express'
 import { hashPassword, comparePassword } from '../utils/auth'
+import { generateJWT } from '../utils/jwt'
 
 export const CreateUserHandler = async (req: Request, res: Response) => {
     const { email, password } = req.body
@@ -44,7 +45,7 @@ export const ValidateUserHandler = async (req: Request, res: Response) => {
         return res.status(401).json({ error: error.message })
     }
 
-    res.status(200).json({
-        message: 'User logged in successfully'
-    })
+    const token = generateJWT({ id: user.id })
+
+    res.status(200).send(token)
 }
