@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
     findOne: vi.fn(),
     comparePassword: vi.fn(),
+    generateJWT: vi.fn(),
 }))
 
 vi.mock('../../src/models/User', () => ({
@@ -12,6 +13,10 @@ vi.mock('../../src/models/User', () => ({
 
 vi.mock('../../src/utils/auth', () => ({
     comparePassword: mocks.comparePassword,
+}))
+
+vi.mock('../../src/utils/jwt', () => ({
+    generateJWT: mocks.generateJWT,
 }))
 
 import app from '../../src/server'
@@ -79,19 +84,22 @@ describe('POST /api/v1/auth/login', () => {
     })
 
     it('logs in a user with valid credentials', async () => {
-        mocks.findOne.mockResolvedValueOnce({ password: 'hashed-password' })
+        mocks.findOne.mockResolvedValueOnce({ id: 'user-id', password: 'hashed-password' })
         mocks.comparePassword.mockResolvedValueOnce(true)
+        mocks.generateJWT.mockReturnValueOnce('signed-jwt-token')
 
         const response = await request(app)
             .post('/api/v1/auth/login')
             .send(credentials)
 
         expect(response.status).toBe(200)
-        expect(response.body).toEqual({ message: 'User logged in successfully' })
+        expect(response.headers['content-type']).toMatch(/text\/html/)
+        expect(response.text).toBe('signed-jwt-token')
         expect(mocks.findOne).toHaveBeenCalledWith({ email: credentials.email })
         expect(mocks.comparePassword).toHaveBeenCalledWith(
             credentials.password,
             'hashed-password',
         )
+        expect(mocks.generateJWT).toHaveBeenCalledWith({ id: 'user-id' })
     })
 })

@@ -38,6 +38,7 @@ function renderView() {
 describe('LoginView', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    localStorage.clear()
   })
 
   it('shows required-field validation and does not call the API', async () => {
@@ -65,7 +66,7 @@ describe('LoginView', () => {
 
   it('submits valid credentials and resets the form', async () => {
     const user = userEvent.setup()
-    mocks.post.mockResolvedValueOnce({ data: { message: 'User logged in successfully' } })
+    mocks.post.mockResolvedValueOnce({ data: 'signed-jwt-token' })
     renderView()
 
     const email = screen.getByLabelText('E-mail')
@@ -80,7 +81,8 @@ describe('LoginView', () => {
         password: 'secret1',
       })
     })
-    expect(mocks.success).toHaveBeenCalledWith('User logged in successfully')
+    expect(localStorage.getItem('AUTH_TOKEN')).toBe('signed-jwt-token')
+    expect(mocks.success).not.toHaveBeenCalled()
     expect(email).toHaveValue('')
     expect(password).toHaveValue('')
   })
